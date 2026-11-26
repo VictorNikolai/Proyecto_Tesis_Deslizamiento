@@ -76,19 +76,17 @@
  },
  "estado": "fuera del sistema desplegado (modelos/ intacto)",
  "entrenamiento": {
-  "firma": "ac82bc42d339",
-  "arquitectura": "deeplabv3plus",
   "codificador": "resnet34",
-  "dataset": "Landslide4Sense (ibm-nasa-geospatial/Landslide4sense, conjuntos oficiales)",
-  "epoca": 28,
-  "iou_validacion": null,
+  "dataset": "Datos peruanos: conjunto propio de La Convención (560 parches de entrenamiento, 304 de validación) y L4SPe del asesor (838 parches), sin Landslide4Sense en el ajuste",
+  "punto_de_partida": "pesos entrenados en Landslide4Sense",
+  "particion": "zonas separadas al menos 3 km; época y umbral elegidos en validación; prueba sellada de 360 parches evaluada una vez",
+  "arquitectura": "deeplabv3plus",
   "prueba": {
-   "iou": null,
-   "f1": null,
-   "precision": null,
-   "recall": null
-  },
-  "particion": "oficial: entrenamiento, validación (época y umbral), prueba (una vez)"
+   "iou_l4spe": 0.395,
+   "iou_laconvencion": 0.019,
+   "falsas_alarmas_prueba2_ha_km2": 0.025,
+   "nota": "con filtro WorldCover; ver tesis, tabla 25"
+  }
  },
  "rango_entrenamiento": {
   "B01": {

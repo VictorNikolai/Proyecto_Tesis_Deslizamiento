@@ -77,19 +77,17 @@
  "estado": "fuera del sistema desplegado (modelos/ intacto)",
  "indices_internos": "GRVI y ExG de B03, B04 y B02, calculados dentro del ONNX",
  "entrenamiento": {
-  "firma": "7c0b35452807",
-  "arquitectura": "unet",
   "codificador": "resnet34",
-  "dataset": "Landslide4Sense",
-  "epoca": 24,
-  "iou_validacion": null,
+  "dataset": "Datos peruanos: conjunto propio de La Convención (560 parches de entrenamiento, 304 de validación) y L4SPe del asesor (838 parches), sin Landslide4Sense en el ajuste",
+  "punto_de_partida": "pesos entrenados en Landslide4Sense",
+  "particion": "zonas separadas al menos 3 km; época y umbral elegidos en validación; prueba sellada de 360 parches evaluada una vez",
+  "arquitectura": "unet",
   "prueba": {
-   "iou": null,
-   "f1": null,
-   "precision": null,
-   "recall": null
-  },
-  "particion": "grupos espaciales de TrainData (Fase 4)"
+   "iou_l4spe": 0.423,
+   "iou_laconvencion": 0.139,
+   "falsas_alarmas_prueba2_ha_km2": 0.021,
+   "nota": "con filtro WorldCover; ver tesis, tabla 25"
+  }
  },
  "escala_terreno": {
   "pendiente": 20.292,
